@@ -117,7 +117,7 @@
   "cmake.ignoreCMakeListsMissing": true,
   "C_Cpp_Runner.msvcBatchPath": "",
   "clangd.arguments": [
-    "--compile-commands-dir=c:\\Users\\benja\\OneDrive\\HAW\\01_GTP\\01_TI_Labor\\02_Clone\\ITS-BRD-VSC\\Programs\\A1ASM\\out\\A1ASM\\ITSboard_Assembly\\Debug"
+    "--compile-commands-dir=c:\\Users\\benja\\OneDrive\\HAW\\01_GTP\\01_TI_Labor\\02_Clone\\ITS-BRD-VSC\\Programs\\A2ASM\\out\\A2ASM\\ITSboard_Assembly\\Debug"
   ],
   "debug.hideSlowPreLaunchWarning": true,
   "debug.showInStatusBar": "never",

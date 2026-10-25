@@ -1,0 +1,43 @@
+
+LDR,Load Register,32-bit (Word),Loads 4 bytes from memory into a register.,"LDR R0, [R1]"
+LDRH,Load Halfword,16-bit,Loads 2 bytes (zero-extended) into a register.,"LDRH R0, [R1]"
+LDRB,Load Byte,8-bit,Loads 1 byte (zero-extended) into a register.,"LDRB R0, [R1]"
+STR,Store Register,32-bit (Word),Stores 4 bytes from a register into memory.,"STR R0, [R1]"
+STRH,Store Halfword,16-bit,Stores 2 bytes from a register into memory.,"STRH R0, [R1]"
+STRB,Store Byte,8-bit,Stores 1 byte from a register into memory.,"STRB R0, [R1]"
+MOV,Move,32-bit,Copies an immediate value or another register.,"MOV R0, #42"
+
+ADD,Addition,Adds two values and stores the result.,"ADD R0, R1, R2 (R0=R1+R2)"
+SUB,Subtraction,Subtracts second operand from the first.,"SUB R0, R1, #5"
+AND,Bitwise AND,Performs a bitwise AND.,"AND R0, R1, R2"
+ORR,Bitwise OR,Performs a bitwise OR.,"ORR R0, R1, R2"
+EOR,Bitwise XOR,Performs a bitwise Exclusive OR.,"EOR R0, R1, R2"
+LSL,Logical Shift Left,Shifts bits left (multiplies by powers of 2).,"LSL R0, R1, #2"
+LSR,Logical Shift Right,Shifts bits right (divides by powers of 2).,"LSR R0, R1, #1"
+
+B,Branch,Unconditional jump to a label (like a goto).,B loop_start
+BL,Branch with Link,Jumps to a function/subroutine and saves return address in LR.,BL delay_func
+BX,Branch and Exchange,Returns from a subroutine using the Link Register.,BX LR
+CMP,Compare,Subtracts two values to set condition flags (without keeping the result).,"CMP R0, #10"
+
+PUSH,Push to Stack,Saves registers onto the stack (automatically decrements stack pointer).,"PUSH {R0-R3, LR}"
+POP,Pop from Stack,Restores registers from the stack (automatically increments stack pointer).,"POP {R0-R3, PC}"
+
+MUL,Multiply,Multiplies two registers.,"MUL R0, R1, R2 (R0=R1×R2)"
+SDIV,Signed Divide,Divides two signed numbers.,"SDIV R0, R1, R2 (R0=R1/R2)"
+UDIV,Unsigned Divide,Divides two unsigned numbers.,"UDIV R0, R1, R2"
+RSB,Reverse Subtract,Subtracts a register from an immediate value.,"RSB R0, R1, #10 (R0=10−R1)"
+
+BEQ,Branch if Equal,Jump if operands were equal (Z=1).,BEQ target_label
+BNE,Branch if Not Equal,Jump if operands were not equal (Z=0).,BNE target_label
+BGT,Branch if Greater Than,Jump if signed value 1 > value 2.,BGT target_label
+BLT,Branch if Less Than,Jump if signed value 1 < value 2.,BLT target_label
+BHI,Branch Higher,Jump if unsigned value 1 > value 2.,BHI target_label
+
+MVN,Move Not,Copies the bitwise inverted (flipped) value.,"MVN R0, R1"
+REV,Byte Reverse,"Reverses byte order (e.g., fixes Little-Endian to Big-Endian).","REV R0, R1"
+SXTB,Sign Extend Byte,"Takes an 8-bit value and expands it to 32 bits, keeping its sign (+/-).","SXTB R0, R1"
+UXTB,Zero Extend Byte,Takes an 8-bit value and fills the upper 24 bits with zeros.,"UXTB R0, R1"
+
+NOP,No Operation,Does nothing for one clock cycle (used for tiny timing delays).,NOP
+WFI,Wait For Interrupt,Puts the CPU into a low-power sleep mode until an interrupt occurs.,WFI
