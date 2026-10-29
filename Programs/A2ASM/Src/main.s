@@ -18,7 +18,7 @@ ConstByteA  EQU 0xaffe
     AREA DATA, DATA, align=2    
 VariableA   DCW 0xbeef
 VariableB   DCW 0x1234
-VariableC   DCW 0xaffe
+VariableC   DCW 0x0
 
 ;* We need minimal memory setup of InRootSection placed in Code Section 
     AREA  |.text|, CODE, READONLY, ALIGN = 3    
