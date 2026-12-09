@@ -1,0 +1,54 @@
+;************************************************
+;* Beginn der globalen Daten *
+;************************************************
+                   AREA MyData, DATA, align = 2
+ConstMaxSieb	   EQU 0x3E8
+
+Sieb		       FILL 1000, 0x11, 1
+
+                   EXPORT ConstMaxSieb
+                   EXPORT Sieb
+
+
+;***********************************************
+;* Beginn des Programms *
+;************************************************
+    AREA |.text|, CODE, READONLY, ALIGN = 3
+; ----- S t a r t des Hauptprogramms -----
+                EXPORT main
+                EXTERN initITSboard
+main            PROC
+                bl    initITSboard                 ; HW Initialisieren
+for_01
+                mov   r4,#2                         ; Schleifenzähler i
+				mov   r9,#ConstMaxSieb				; Ende des loops
+until_01
+				mul   r5,r4,r4                      ; Schleifenzähler i*i
+				cmp   r5,r9							; Vergleiche i*i mit 1000
+                bhi   enddo_01						; Wenn i*i > 1000, dann beenden
+do_01	
+if_01
+				ldr   r6,=Sieb						; Adresse SiebFeld laden
+				ldrb  r7,[r6,r4]					; Inhalt an Stelle 2 (als Repräsentant der Zahl 2) laden
+				cmp   r7,#0x00						; Prüfen ob dieser Wert == default 0x11 (Annahme alle Werte eine Primzahl) ist
+				beq   step_01						; Wenn NEIN, dann in step_01 springen um wieder in for_01 zu landen
+then_01
+for_02
+				mov   r8,r5							; Schleifenzähler j = i*i
+until_02
+				cmp   r8,r9							; Vergleiche j mit 1000
+				bhi  step_01						; Wenn j > 1000, dann wieder zum for_01 loop springen
+do_02
+				mov   r10,#0x00						; Wert für keine Primzahl
+				strb  r10,[r6,r8] 					; Speicher Wert in r6 mit Offset r8
+step_02
+				add   r8,r4							; Inkrementieren j mit i
+				b     until_02						; Nächste Iteration
+enddo_02
+endif_01
+step_01
+				add   r4,#1							; Inkrementieren i mit 1
+				b     until_01						; Nächste Iteration
+enddo_01        b     for_01                        ; Am Ende Programmende	
+                ENDP
+                END

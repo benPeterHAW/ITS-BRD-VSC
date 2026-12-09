@@ -1,0 +1,35 @@
+cmsis-tools-environment:
+    version: 1.1.0
+    generated-by: arm.cmsis-csolution version 1.74.0
+    solution: ../A4ASM.csolution.yml
+    environment:
+        path:
+            - /home/ben/.vscode/extensions/arm.vscode-cmsis-debugger-1.10.1-linux-x64/tools/pyocd
+            - /home/ben/.vscode/extensions/arm.cmsis-csolution-1.74.0-linux-x64/tools/cmsis-toolbox/bin
+            - /home/ben/.vscode/extensions/arm.vscode-cmsis-debugger-1.10.1-linux-x64/tools/gdb/bin
+        variables: {}
+    tools:
+        - name: pyOCD
+          version: v0.46.1
+          origin: built-in
+          provider:
+              type: vscode-extension
+              id: arm.vscode-cmsis-debugger
+          directory: /home/ben/.vscode/extensions/arm.vscode-cmsis-debugger-1.10.1-linux-x64/tools/pyocd
+          manual: https://pyocd.io/docs/
+        - name: CMSIS-Toolbox
+          version: 2.16.0-1-g6b2dc5e
+          origin: built-in
+          provider:
+              type: vscode-extension
+              id: arm.cmsis-csolution
+          directory: /home/ben/.vscode/extensions/arm.cmsis-csolution-1.74.0-linux-x64/tools/cmsis-toolbox/bin
+          manual: https://open-cmsis-pack.github.io/cmsis-toolbox/
+        - name: Arm GNU GDB
+          version: 15.3.1
+          origin: built-in
+          provider:
+              type: vscode-extension
+              id: arm.vscode-cmsis-debugger
+          directory: /home/ben/.vscode/extensions/arm.vscode-cmsis-debugger-1.10.1-linux-x64/tools/gdb/bin
+          manual: https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain

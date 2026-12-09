@@ -5,8 +5,8 @@
             "name": "STLink@pyOCD (launch)",
             "type": "gdbtarget",
             "request": "launch",
-            "cwd": "${workspaceFolder}/Programs/A2ASM",
-            "program": "out/A2ASM/ITSboard_Assembly/Debug/A2ASM.axf",
+            "cwd": "${workspaceFolder}/Programs/A4ASM",
+            "program": "out/A4ASM/ITSboard_Assembly/Debug/A4ASM.axf",
             "gdb": "arm-none-eabi-gdb",
             "auxiliaryGdb": true,
             "preLaunchTask": "CMSIS Load",
@@ -33,7 +33,8 @@
                     "--log",
                     "*.cbuild_run,*server=info"
                 ],
-                "port": "3333"
+                "port": "3333",
+                "serverDisconnectTimeout": 3000
             },
             "cmsis": {
                 "cbuildRunFile": "${command:cmsis-csolution.getCbuildRunFile}",
@@ -44,8 +45,8 @@
             "name": "STLink@pyOCD (attach)",
             "type": "gdbtarget",
             "request": "attach",
-            "cwd": "${workspaceFolder}/Programs/A2ASM",
-            "program": "out/A2ASM/ITSboard_Assembly/Debug/A2ASM.axf",
+            "cwd": "${workspaceFolder}/Programs/A4ASM",
+            "program": "out/A4ASM/ITSboard_Assembly/Debug/A4ASM.axf",
             "gdb": "arm-none-eabi-gdb",
             "auxiliaryGdb": true,
             "initCommands": [

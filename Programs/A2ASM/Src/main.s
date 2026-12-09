@@ -35,7 +35,7 @@ main
     
 ;* const in var
     ldr     R10,=VariableC  ;
-	mov     R5,#ConstByteA  ; Anw07
+    mov     R5,#ConstByteA  ; Anw07
     strh    R5,[R10]        ; Anw08
     ldrb    R8,[R10]        ; 
     ldrb    R9,[R10,#1]     ; 
