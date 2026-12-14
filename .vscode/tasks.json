@@ -93,10 +93,9 @@
             "options": {
                 "cwd": "${workspaceFolder}/Programs/A4ASM",
                 "shell": {
-                    "executable": "cmd.exe",
+                    "executable": "/bin/bash",
                     "args": [
-                        "/d",
-                        "/c"
+                        "-c"
                     ]
                 }
             },

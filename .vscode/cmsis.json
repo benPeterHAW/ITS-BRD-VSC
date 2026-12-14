@@ -20,8 +20,11 @@
         },
         "Programs/A4ASM/A4ASM": {
             "activeTargetType": "ITSboard_Assembly"
+        },
+        "Programs/A5ASM/A5ASM": {
+            "activeTargetType": "ITSboard_Assembly"
         }
     },
-    "activeSolution": "../Programs/A4ASM/A4ASM.csolution.yml",
+    "activeSolution": "../Programs/A5ASM/A5ASM.csolution.yml",
     "activeTarget": "ITSboard_Assembly"
 }

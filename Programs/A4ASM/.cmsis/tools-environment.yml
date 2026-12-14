@@ -4,18 +4,31 @@ cmsis-tools-environment:
     solution: ../A4ASM.csolution.yml
     environment:
         path:
-            - /home/ben/.vscode/extensions/arm.vscode-cmsis-debugger-1.10.1-linux-x64/tools/pyocd
+            - /home/ben/.vscode/extensions/arm.vscode-cmsis-debugger-1.12.0-linux-x64/tools/pyocd
             - /home/ben/.vscode/extensions/arm.cmsis-csolution-1.74.0-linux-x64/tools/cmsis-toolbox/bin
-            - /home/ben/.vscode/extensions/arm.vscode-cmsis-debugger-1.10.1-linux-x64/tools/gdb/bin
-        variables: {}
+            - /home/ben/.vcpkg/artifacts/2139c4c6/tools.kitware.cmake/3.28.4/bin
+            - /home/ben/.vcpkg/artifacts/2139c4c6/tools.ninja.build.ninja/1.13.2
+            - /home/ben/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/bin
+            - /home/ben/.vcpkg/artifacts/2139c4c6/compilers.arm.arm.none.eabi.gcc/13.3.1/bin
+            - /home/ben/.vcpkg/artifacts/2139c4c6/compilers.arm.llvm.embedded/17.0.1/bin
+            - /home/ben/.vcpkg/artifacts/2139c4c6/debuggers.arm.armdbg/6.12.0/bin
+            - /home/ben/.vscode/extensions/arm.vscode-cmsis-debugger-1.12.0-linux-x64/tools/gdb/bin
+        variables:
+            cmake: /home/ben/.vcpkg/artifacts/2139c4c6/tools.kitware.cmake/3.28.4/bin/cmake
+            cmake_gui: /home/ben/.vcpkg/artifacts/2139c4c6/tools.kitware.cmake/3.28.4/bin/cmake-gui
+            ctest: /home/ben/.vcpkg/artifacts/2139c4c6/tools.kitware.cmake/3.28.4/bin/ctest
+            ninja: /home/ben/.vcpkg/artifacts/2139c4c6/tools.ninja.build.ninja/1.13.2/ninja
+            AC6_TOOLCHAIN_6_24_0: /home/ben/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/bin/
+            GCC_TOOLCHAIN_13_3_1: /home/ben/.vcpkg/artifacts/2139c4c6/compilers.arm.arm.none.eabi.gcc/13.3.1/bin
+            CLANG_TOOLCHAIN_17_0_1: /home/ben/.vcpkg/artifacts/2139c4c6/compilers.arm.llvm.embedded/17.0.1/bin/
     tools:
         - name: pyOCD
-          version: v0.46.1
+          version: v0.47.0
           origin: built-in
           provider:
               type: vscode-extension
               id: arm.vscode-cmsis-debugger
-          directory: /home/ben/.vscode/extensions/arm.vscode-cmsis-debugger-1.10.1-linux-x64/tools/pyocd
+          directory: /home/ben/.vscode/extensions/arm.vscode-cmsis-debugger-1.12.0-linux-x64/tools/pyocd
           manual: https://pyocd.io/docs/
         - name: CMSIS-Toolbox
           version: 2.16.0-1-g6b2dc5e
@@ -25,11 +38,53 @@ cmsis-tools-environment:
               id: arm.cmsis-csolution
           directory: /home/ben/.vscode/extensions/arm.cmsis-csolution-1.74.0-linux-x64/tools/cmsis-toolbox/bin
           manual: https://open-cmsis-pack.github.io/cmsis-toolbox/
+        - name: tools.kitware.cmake
+          version: 3.28.4
+          origin: installed
+          provider:
+              type: vcpkg
+              id: arm.environment-manager
+          directory: /home/ben/.vcpkg/artifacts/2139c4c6/tools.kitware.cmake/3.28.4
+        - name: tools.ninja.build.ninja
+          version: 1.13.2
+          origin: installed
+          provider:
+              type: vcpkg
+              id: arm.environment-manager
+          directory: /home/ben/.vcpkg/artifacts/2139c4c6/tools.ninja.build.ninja/1.13.2
+        - name: compilers.arm.armclang
+          version: 6.24.0
+          origin: installed
+          provider:
+              type: vcpkg
+              id: arm.environment-manager
+          directory: /home/ben/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0
+        - name: compilers.arm.arm.none.eabi.gcc
+          version: 13.3.1
+          origin: installed
+          provider:
+              type: vcpkg
+              id: arm.environment-manager
+          directory: /home/ben/.vcpkg/artifacts/2139c4c6/compilers.arm.arm.none.eabi.gcc/13.3.1
+        - name: compilers.arm.llvm.embedded
+          version: 17.0.1
+          origin: installed
+          provider:
+              type: vcpkg
+              id: arm.environment-manager
+          directory: /home/ben/.vcpkg/artifacts/2139c4c6/compilers.arm.llvm.embedded/17.0.1
+        - name: debuggers.arm.armdbg
+          version: 6.12.0
+          origin: installed
+          provider:
+              type: vcpkg
+              id: arm.environment-manager
+          directory: /home/ben/.vcpkg/artifacts/2139c4c6/debuggers.arm.armdbg/6.12.0
         - name: Arm GNU GDB
           version: 15.3.1
           origin: built-in
           provider:
               type: vscode-extension
               id: arm.vscode-cmsis-debugger
-          directory: /home/ben/.vscode/extensions/arm.vscode-cmsis-debugger-1.10.1-linux-x64/tools/gdb/bin
+          directory: /home/ben/.vscode/extensions/arm.vscode-cmsis-debugger-1.12.0-linux-x64/tools/gdb/bin
           manual: https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain

@@ -117,7 +117,7 @@
   "cmake.ignoreCMakeListsMissing": true,
   "C_Cpp_Runner.msvcBatchPath": "",
   "clangd.arguments": [
-    "--compile-commands-dir=${workspaceFolder}/Programs/A4ASM/out/A4ASM/ITSboard_Assembly/Debug"
+    "--compile-commands-dir=${workspaceFolder}/Programs/A5ASM/out/A5ASM/ITSboard_Assembly/Debug"
   ],
   "debug.hideSlowPreLaunchWarning": true,
   "debug.showInStatusBar": "never",
@@ -129,5 +129,7 @@
   "memory-inspector.addressPadding": "32bit",
   "memory-inspector.groupings.groupsPerRow": "Autofit",
   "memory-inspector.groupings.MAUsPerGroup": 4,
-  "memory-inspector.scrollingBehavior": "Auto-Append"
+  "memory-inspector.scrollingBehavior": "Auto-Append",
+  "cmsis-csolution.autoDebugLaunch": false,
+  "git.ignoreLimitWarning": true
 }
